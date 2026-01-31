@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dcc-example-redisson
+
+rune:
+  dcc:
+    redisson:
+      address: redis://localhost:6379
+      database: 0

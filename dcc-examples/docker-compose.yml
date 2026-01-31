@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Redis服务 - 用于配置中心存储
+  redis:
+    image: redis:7-alpine
+    container_name: dcc_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # dcc-examples Spring Boot应用
+  dcc-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dcc_examples_app
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
+    restart: unless-stopped
+
+volumes:
+  redis_data:

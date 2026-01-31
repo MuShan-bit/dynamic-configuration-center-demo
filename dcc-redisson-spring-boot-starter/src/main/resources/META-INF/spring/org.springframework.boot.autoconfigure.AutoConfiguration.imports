@@ -1,0 +1,2 @@
+com.example.dcc.redisson.autoconfigure.DccRedissonAutoConfiguration
+com.example.dcc.redisson.RedissonConfigCenterConfiguration
